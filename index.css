@@ -1690,11 +1690,9 @@ body::after {
 body::before {
   background-image:
     radial-gradient(circle, rgba(255,255,255,.72) 1px, transparent 1.8px),
-    radial-gradient(circle, rgba(78,232,255,.35) 1px, transparent 1.7px),
-    linear-gradient(rgba(120,150,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120,150,255,.032) 1px, transparent 1px);
-  background-size: 130px 130px, 210px 210px, 56px 56px, 56px 56px;
-  background-position: 0 0, 38px 74px, 0 0, 0 0;
+    radial-gradient(circle, rgba(78,232,255,.35) 1px, transparent 1.7px);
+  background-size: 130px 130px, 210px 210px;
+  background-position: 0 0, 38px 74px;
   opacity: .32;
 }
 body::after {
@@ -2360,15 +2358,42 @@ section.about-contact { background: transparent; }
   box-shadow: 0 30px 90px rgba(0,0,0,.48), 0 0 70px rgba(78,232,255,.12);
   overflow: hidden;
 }
-.cybernetic-command-center::before {
+/* Space video backdrop (same clip as the Cybernetic Strategy Universe top bar) */
+.command-center__space-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: #080815 url("images/video/space-band-poster.jpg") center 52% / cover no-repeat;
+}
+.command-center__space-media::before,
+.command-center__space-media::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
-  opacity: .5;
-  background-image: linear-gradient(rgba(78,232,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(78,232,255,.05) 1px, transparent 1px);
-  background-size: 3.2rem 3.2rem;
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
+  z-index: 1;
+  pointer-events: none;
+}
+.command-center__space-media::before {
+  background:
+    linear-gradient(90deg, rgba(3,5,12,0.9) 0%, rgba(3,5,12,0.55) 30%, rgba(3,5,12,0.55) 70%, rgba(3,5,12,0.9) 100%),
+    rgba(3,5,12,0.35);
+}
+.command-center__space-media::after {
+  background: linear-gradient(180deg, rgba(1,3,9,0.2), rgba(1,3,9,0.7));
+}
+.command-center__space-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 52%;
+  opacity: 0.78;
+  filter: saturate(0.88) contrast(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .command-center__space-video { display: none; }
 }
 .command-center__eyebrow,
 .command-center__projects-label,
