@@ -20,7 +20,8 @@
     <h1 class="heading-primary project-header__title">Kunai Strike</h1>
     <img src="./images/KunaiStrikeIcon.png" alt="Kunai Strike" class="project-header__image">
     <div class="view-all-projects-container">
-      <a href="https://deansatine.itch.io/kunai-strike" target="_blank" class="btn btn--pink">Check out on Itch.io</a>
+      <a href="./games/kunai-strike/index.html" id="kunai-play" class="btn btn--pink">Play in Browser</a>
+      <a href="https://deansatine.itch.io/kunai-strike" target="_blank" rel="noopener noreferrer" class="btn">Play on itch.io</a>
     </div>
   </header>
 
@@ -33,17 +34,25 @@
           <div class="project-body__about">
             <h2>About the Project</h2>
             <p><strong>Cut Down all Ninjas!</strong></p>
-            <p>Become the Master Ninja! Using your ability to slow time and throw a single bouncing kunai, eliminate all enemy ninjas as they become more vicious over time. Not to fret, as you become stronger with your augments, how long can you last?</p>
+            <p>Kunai Strike is a top-down, ninja-themed mobile game where players eliminate enemies using a single bouncing kunai. Through precision aiming, slow-motion mechanics, and powerful stackable augments, players must overcome increasingly challenging encounters.</p>
+            <p>The project was developed to create an accessible, highly replayable mobile game with minimal input requirements and a scalable gameplay loop. Its design focuses on satisfying combat, randomized encounters, player progression, and experimentation through augment combinations.</p>
+            <p>Kunai Strike! has been successfully deployed to Android through Google Play's Internal Testing program, taking the project from initial conception to mobile distribution.</p>
           </div>
           <div class="project-body__responsibilities">
             <h2>My Responsibilities</h2>
             <ul>
-              <li>As a mentor, taught a 1st year game designer to create a low-scoped game loop</li>
-              <li>Programmed &amp; implemented all elements within Unity</li>
+              <li>Designed and developed the core gameplay loop from initial concept to a functional mobile game.</li>
+              <li>Programmed and implemented gameplay systems using Unity and C#.</li>
+              <li>Designed projectile-based combat, ricochet mechanics, and slow-motion aiming.</li>
+              <li>Designed procedural arena generation, enemy behaviours, and difficulty progression.</li>
+              <li>Designed and implemented a stackable scroll augment system that encourages experimentation and diverse gameplay strategies.</li>
+              <li>Put the Android build through Google Play's Internal Testing program.</li>
             </ul>
           </div>
         </div>
 
+
+        <div id="kunai-player" class="kunai-player" hidden></div>
 
         <div class="project-body__media">
           <div class="project-body__gallery-section">
@@ -93,6 +102,25 @@
   </div>
 
   <script>
+    const playLink = document.getElementById('kunai-play');
+    const player = document.getElementById('kunai-player');
+    playLink.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      let frame = player.querySelector('iframe');
+      if (!frame) {
+        frame = document.createElement('iframe');
+        frame.title = 'Play Kunai Strike';
+        frame.allowFullscreen = true;
+        frame.src = playLink.href;
+        player.appendChild(frame);
+        player.hidden = false;
+      }
+      player.scrollIntoView({ block: 'start' });
+      frame.focus({ preventScroll: true });
+    });
+
     document.addEventListener('DOMContentLoaded', function () {
       const lb    = document.getElementById('lightbox');
       const lbImg = document.getElementById('lightbox-img');

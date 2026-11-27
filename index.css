@@ -2850,3 +2850,16 @@ body.video-atmosphere-enabled { isolation: isolate; }
     height: 2rem;
   }
 }
+.kunai-player {
+  width: min(100%, 960px);
+  margin: 0 auto 3rem;
+  scroll-margin-top: 1rem;
+}
+
+.kunai-player iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 960 / 638;
+  border: 1px solid var(--line);
+  background: #050815;
+}
